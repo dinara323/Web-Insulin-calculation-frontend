@@ -1,0 +1,22 @@
+[
+  {
+    "source": "food-salmon-loop.mp4",
+    "file": "food-salmon-loop-c272bef0ff5b.mp4",
+    "sha256": "c272bef0ff5b262b2a1c88b98f2195bf0f1deed6dff6f363ef8e26c070c0cee6"
+  },
+  {
+    "source": "calm-breakfast-loop.mp4",
+    "file": "calm-breakfast-loop-d67cafb999cf.mp4",
+    "sha256": "d67cafb999cf45680b1abf6452d0c5c00960c600e0792ded7ae79bd4a38650ca"
+  },
+  {
+    "source": "calm-insulin-loop.mp4",
+    "file": "calm-insulin-loop-bf1aa998b3be.mp4",
+    "sha256": "bf1aa998b3becad3278538c3793a24defb0ab4841cea4e680df91c65912766ad"
+  },
+  {
+    "source": "calm-glucose-care-loop.mp4",
+    "file": "calm-glucose-care-loop-166170d71619.mp4",
+    "sha256": "166170d71619682f9602a7c667f15b252c0eca834b06479cf4eb46bca8ee47d2"
+  }
+]

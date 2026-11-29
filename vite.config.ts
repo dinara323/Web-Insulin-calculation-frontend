@@ -20,7 +20,7 @@ export default defineConfig(({ mode }) => {
     base,
     plugins: [react(), VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icons/*.png', 'media/*.png', 'media/*.svg'],
+      includeAssets: ['icons/*.png', 'media/*.png', 'media/*.svg', 'media-cache-cleanup-v3.js'],
       manifest: {
         id: base, name: 'Расчёты чувствительности к инсулину', short_name: 'Инсулин',
         description: 'Учебные расчёты чувствительности к инсулину',
@@ -33,11 +33,12 @@ export default defineConfig(({ mode }) => {
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,png,jpg,svg,ico,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,png,jpg,svg,ico,webmanifest,mp4}'],
+        importScripts: [`${base}media-cache-cleanup-v3.js`],
         navigateFallback: `${base}index.html`,
         navigateFallbackDenylist: [/^\/api(?:\/|$)/, /^\/s3(?:\/|$)/],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
-        runtimeCaching: [{ urlPattern: new RegExp('^https?://[^/]+' + base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + 'media/[^?]+\\.mp4(?:\\?.*)?$'), handler: 'CacheFirst', options: { cacheName: 'insulin-demo-videos-v2', rangeRequests: true, expiration: { maxEntries: 5 } } }], // API, cookies и личные данные не кешируются.
+        runtimeCaching: [], // Static MP4 files are revisioned in precache. API and S3 responses are excluded.
         cleanupOutdatedCaches: true,
       },
     })],

@@ -40,7 +40,13 @@ scripts/, public/icons/, docs/insulin-deployment.* and .github/workflows/insulin
 ## Verified in this WSL directory
 23 local checks passed against the real backend; Pages prefix, manifest, images, worker, offline reload/navigation and absence of API requests also passed. The live server uses build:local. The original backend working tree was not changed.
 
-## New media (2026-11-30)
-Four generated loops converted to H.264 MP4, 640x800, 8 seconds, no audio. Static files and existing MinIO objects replaced; database URLs unchanged. Generated preview PNGs replace old posters. Old files and MinIO object backups are stored in the ignored `.lab7-media-backup-*` directory.
-Mapping: breakfast.mp4 = salmon; correction.mp4 = breakfast; default-calculation.mp4 = insulin pen; calm-glucose-care.mp4 and 020.mp4 = glucose meter.
-Both Pages and local builds pass. The PWA video cache is now v2 and matches only static media, excluding S3 proxy URLs. MinIO anonymous read currently returns 403; no access policy has been changed without explicit approval.
+## Видео и фотографии
+
+В public/media и обоих бакетах MinIO остались только четыре новых MP4. Имена содержат SHA256; каталог: scripts/media-catalog.json.
+Прежние фотографии восстановлены. В БД изменены только video_url у 12 записей.
+Старые ролики удалены из рабочей папки, сборки и локальных медиакопий; история Git не переписывалась.
+PWA удаляет два прежних видеокеша и кеширует все четыре новых ролика для офлайна.
+Доступ MinIO остался закрытым. При 403 компонент показывает тот же новый ролик из статики.
+
+Проверки: npm run build:pages; npm run build:local; node scripts/verify-demo-media.cjs; node scripts/lab7-media-check.mjs.
+Последняя проверка использует уже работающий HTTPS-сервер и одноразовый профиль Chromium с разрешённым учебным TLS-сертификатом; настройки доверия ОС не изменяются.
