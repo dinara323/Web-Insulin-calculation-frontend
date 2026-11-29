@@ -1,22 +1,23 @@
 export interface InsulinService {
-  id: number;
-  name: string;
-  description: string;
-  age: number | null;
-  weight: number | null;
-  sensitivityCoefficient: number | null;
-  imageUrl: string | null;
-  videoUrl: string | null;
+  id: number; name: string; description: string;
+  age: number | null; weight: number | null; sensitivityCoefficient: number | null;
+  imageUrl: string | null; videoUrl: string | null;
+  status?: string; creatorId?: number; isCreator?: number; isLiked?: number; likesCount?: number;
 }
-
-async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
-  const response = await fetch(path, { credentials: 'include', signal });
-  if (!response.ok) throw new Error(`API: ${response.status}`);
-  return response.json() as Promise<T>;
+export interface SensitivityFilter { name: string; ageRange: string; }
+export function filterQuery(filter: SensitivityFilter) {
+  const ranges: Record<string, [number, number]> = { '0':[18,39], '1':[40,59], '2':[60,79], '3':[80,150] };
+  const range = ranges[filter.ageRange];
+  return { name: filter.name || undefined, ageFrom: range?.[0], ageTo: range?.[1] };
 }
-
-export const getServices = (name = '', signal?: AbortSignal) =>
-  getJson<InsulinService[]>(`/api/services?${new URLSearchParams({ name })}`, signal);
-
-export const getServiceById = (id: string, signal?: AbortSignal) =>
-  getJson<InsulinService>(`/api/services/feed?${new URLSearchParams({ id })}`, signal);
+export function mediaUrl(value: string | null) {
+  if (!value?.trim()) return null;
+  try {
+    const url = new URL(value, window.location.origin);
+    if (url.port === '9000' || url.hostname === 'minio') return `/s3${url.pathname}${url.search}`;
+  } catch { return null; }
+  return value;
+}
+export function presentService(item: InsulinService): InsulinService {
+  return { ...item, imageUrl: mediaUrl(item.imageUrl), videoUrl: mediaUrl(item.videoUrl) };
+}

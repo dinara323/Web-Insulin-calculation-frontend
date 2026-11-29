@@ -1,0 +1,28 @@
+@startuml
+left to right direction
+actor "Гость" as Guest
+actor "Создатель" as Creator
+Creator --|> Guest
+rectangle "React SPA — Чувствительность к инсулину" {
+usecase "Просмотреть плитку" as Tile
+usecase "Фильтровать расчёты" as Filter
+usecase "Просмотреть ленту" as Feed
+usecase "Зарегистрироваться" as Register
+usecase "Войти" as Login
+usecase "Создать черновик" as Draft
+usecase "Опубликовать расчёт" as Publish
+usecase "Удалить свой расчёт" as Delete
+usecase "Поставить или снять лайк" as Like
+usecase "Выйти" as Logout
+}
+Guest -- Tile
+Guest -- Filter
+Guest -- Feed
+Guest -- Register
+Guest -- Login
+Creator -- Draft
+Creator -- Publish
+Creator -- Delete
+Creator -- Like
+Creator -- Logout
+@enduml

@@ -1,0 +1,901 @@
+{
+  "_type": "Project",
+  "_id": "sensitivity-project",
+  "name": "Чувствительность к инсулину — прецеденты React",
+  "ownedElements": [
+    {
+      "_type": "UMLModel",
+      "_id": "sensitivity-model",
+      "_parent": {
+        "$ref": "sensitivity-project"
+      },
+      "name": "Прецеденты интерфейса",
+      "ownedElements": [
+        {
+          "_type": "UMLUseCaseDiagram",
+          "_id": "sensitivity-usecases",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "Прецеденты React",
+          "defaultDiagram": true,
+          "ownedViews": [
+            {
+              "_type": "UMLActorView",
+              "_id": "guest-view",
+              "_parent": {
+                "$ref": "sensitivity-usecases"
+              },
+              "model": {
+                "$ref": "guest"
+              },
+              "left": 40,
+              "top": 150,
+              "width": 90,
+              "height": 100,
+              "font": "Arial;14;0",
+              "fillColor": "#ffffff",
+              "lineColor": "#333333",
+              "fontColor": "#111111",
+              "showShadow": false,
+              "suppressAttributes": true,
+              "suppressOperations": true,
+              "suppressReceptions": true
+            },
+            {
+              "_type": "UMLActorView",
+              "_id": "creator-view",
+              "_parent": {
+                "$ref": "sensitivity-usecases"
+              },
+              "model": {
+                "$ref": "creator"
+              },
+              "left": 40,
+              "top": 510,
+              "width": 90,
+              "height": 100,
+              "font": "Arial;14;0",
+              "fillColor": "#ffffff",
+              "lineColor": "#333333",
+              "fontColor": "#111111",
+              "showShadow": false,
+              "suppressAttributes": true,
+              "suppressOperations": true,
+              "suppressReceptions": true
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "case-0-view",
+              "_parent": {
+                "$ref": "sensitivity-usecases"
+              },
+              "model": {
+                "$ref": "case-0"
+              },
+              "left": 250,
+              "top": 30,
+              "width": 310,
+              "height": 60,
+              "font": "Arial;14;0",
+              "fillColor": "#ffffff",
+              "lineColor": "#333333",
+              "fontColor": "#111111",
+              "showShadow": false,
+              "suppressAttributes": true,
+              "suppressOperations": true,
+              "suppressReceptions": true
+            },
+            {
+              "_type": "UMLAssociationView",
+              "_id": "association-0-view",
+              "_parent": {
+                "$ref": "sensitivity-usecases"
+              },
+              "model": {
+                "$ref": "association-0"
+              },
+              "tail": {
+                "$ref": "guest-view"
+              },
+              "head": {
+                "$ref": "case-0-view"
+              },
+              "points": "130:200;200:60;250:60",
+              "lineColor": "#333333",
+              "showShadow": false,
+              "lineStyle": 1
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "case-1-view",
+              "_parent": {
+                "$ref": "sensitivity-usecases"
+              },
+              "model": {
+                "$ref": "case-1"
+              },
+              "left": 250,
+              "top": 105,
+              "width": 310,
+              "height": 60,
+              "font": "Arial;14;0",
+              "fillColor": "#ffffff",
+              "lineColor": "#333333",
+              "fontColor": "#111111",
+              "showShadow": false,
+              "suppressAttributes": true,
+              "suppressOperations": true,
+              "suppressReceptions": true
+            },
+            {
+              "_type": "UMLAssociationView",
+              "_id": "association-1-view",
+              "_parent": {
+                "$ref": "sensitivity-usecases"
+              },
+              "model": {
+                "$ref": "association-1"
+              },
+              "tail": {
+                "$ref": "guest-view"
+              },
+              "head": {
+                "$ref": "case-1-view"
+              },
+              "points": "130:200;200:135;250:135",
+              "lineColor": "#333333",
+              "showShadow": false,
+              "lineStyle": 1
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "case-2-view",
+              "_parent": {
+                "$ref": "sensitivity-usecases"
+              },
+              "model": {
+                "$ref": "case-2"
+              },
+              "left": 250,
+              "top": 180,
+              "width": 310,
+              "height": 60,
+              "font": "Arial;14;0",
+              "fillColor": "#ffffff",
+              "lineColor": "#333333",
+              "fontColor": "#111111",
+              "showShadow": false,
+              "suppressAttributes": true,
+              "suppressOperations": true,
+              "suppressReceptions": true
+            },
+            {
+              "_type": "UMLAssociationView",
+              "_id": "association-2-view",
+              "_parent": {
+                "$ref": "sensitivity-usecases"
+              },
+              "model": {
+                "$ref": "association-2"
+              },
+              "tail": {
+                "$ref": "guest-view"
+              },
+              "head": {
+                "$ref": "case-2-view"
+              },
+              "points": "130:200;200:210;250:210",
+              "lineColor": "#333333",
+              "showShadow": false,
+              "lineStyle": 1
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "case-3-view",
+              "_parent": {
+                "$ref": "sensitivity-usecases"
+              },
+              "model": {
+                "$ref": "case-3"
+              },
+              "left": 250,
+              "top": 255,
+              "width": 310,
+              "height": 60,
+              "font": "Arial;14;0",
+              "fillColor": "#ffffff",
+              "lineColor": "#333333",
+              "fontColor": "#111111",
+              "showShadow": false,
+              "suppressAttributes": true,
+              "suppressOperations": true,
+              "suppressReceptions": true
+            },
+            {
+              "_type": "UMLAssociationView",
+              "_id": "association-3-view",
+              "_parent": {
+                "$ref": "sensitivity-usecases"
+              },
+              "model": {
+                "$ref": "association-3"
+              },
+              "tail": {
+                "$ref": "guest-view"
+              },
+              "head": {
+                "$ref": "case-3-view"
+              },
+              "points": "130:200;200:285;250:285",
+              "lineColor": "#333333",
+              "showShadow": false,
+              "lineStyle": 1
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "case-4-view",
+              "_parent": {
+                "$ref": "sensitivity-usecases"
+              },
+              "model": {
+                "$ref": "case-4"
+              },
+              "left": 250,
+              "top": 330,
+              "width": 310,
+              "height": 60,
+              "font": "Arial;14;0",
+              "fillColor": "#ffffff",
+              "lineColor": "#333333",
+              "fontColor": "#111111",
+              "showShadow": false,
+              "suppressAttributes": true,
+              "suppressOperations": true,
+              "suppressReceptions": true
+            },
+            {
+              "_type": "UMLAssociationView",
+              "_id": "association-4-view",
+              "_parent": {
+                "$ref": "sensitivity-usecases"
+              },
+              "model": {
+                "$ref": "association-4"
+              },
+              "tail": {
+                "$ref": "guest-view"
+              },
+              "head": {
+                "$ref": "case-4-view"
+              },
+              "points": "130:200;200:360;250:360",
+              "lineColor": "#333333",
+              "showShadow": false,
+              "lineStyle": 1
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "case-5-view",
+              "_parent": {
+                "$ref": "sensitivity-usecases"
+              },
+              "model": {
+                "$ref": "case-5"
+              },
+              "left": 250,
+              "top": 405,
+              "width": 310,
+              "height": 60,
+              "font": "Arial;14;0",
+              "fillColor": "#ffffff",
+              "lineColor": "#333333",
+              "fontColor": "#111111",
+              "showShadow": false,
+              "suppressAttributes": true,
+              "suppressOperations": true,
+              "suppressReceptions": true
+            },
+            {
+              "_type": "UMLAssociationView",
+              "_id": "association-5-view",
+              "_parent": {
+                "$ref": "sensitivity-usecases"
+              },
+              "model": {
+                "$ref": "association-5"
+              },
+              "tail": {
+                "$ref": "creator-view"
+              },
+              "head": {
+                "$ref": "case-5-view"
+              },
+              "points": "130:560;200:435;250:435",
+              "lineColor": "#333333",
+              "showShadow": false,
+              "lineStyle": 1
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "case-6-view",
+              "_parent": {
+                "$ref": "sensitivity-usecases"
+              },
+              "model": {
+                "$ref": "case-6"
+              },
+              "left": 250,
+              "top": 480,
+              "width": 310,
+              "height": 60,
+              "font": "Arial;14;0",
+              "fillColor": "#ffffff",
+              "lineColor": "#333333",
+              "fontColor": "#111111",
+              "showShadow": false,
+              "suppressAttributes": true,
+              "suppressOperations": true,
+              "suppressReceptions": true
+            },
+            {
+              "_type": "UMLAssociationView",
+              "_id": "association-6-view",
+              "_parent": {
+                "$ref": "sensitivity-usecases"
+              },
+              "model": {
+                "$ref": "association-6"
+              },
+              "tail": {
+                "$ref": "creator-view"
+              },
+              "head": {
+                "$ref": "case-6-view"
+              },
+              "points": "130:560;200:510;250:510",
+              "lineColor": "#333333",
+              "showShadow": false,
+              "lineStyle": 1
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "case-7-view",
+              "_parent": {
+                "$ref": "sensitivity-usecases"
+              },
+              "model": {
+                "$ref": "case-7"
+              },
+              "left": 250,
+              "top": 555,
+              "width": 310,
+              "height": 60,
+              "font": "Arial;14;0",
+              "fillColor": "#ffffff",
+              "lineColor": "#333333",
+              "fontColor": "#111111",
+              "showShadow": false,
+              "suppressAttributes": true,
+              "suppressOperations": true,
+              "suppressReceptions": true
+            },
+            {
+              "_type": "UMLAssociationView",
+              "_id": "association-7-view",
+              "_parent": {
+                "$ref": "sensitivity-usecases"
+              },
+              "model": {
+                "$ref": "association-7"
+              },
+              "tail": {
+                "$ref": "creator-view"
+              },
+              "head": {
+                "$ref": "case-7-view"
+              },
+              "points": "130:560;200:585;250:585",
+              "lineColor": "#333333",
+              "showShadow": false,
+              "lineStyle": 1
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "case-8-view",
+              "_parent": {
+                "$ref": "sensitivity-usecases"
+              },
+              "model": {
+                "$ref": "case-8"
+              },
+              "left": 250,
+              "top": 630,
+              "width": 310,
+              "height": 60,
+              "font": "Arial;14;0",
+              "fillColor": "#ffffff",
+              "lineColor": "#333333",
+              "fontColor": "#111111",
+              "showShadow": false,
+              "suppressAttributes": true,
+              "suppressOperations": true,
+              "suppressReceptions": true
+            },
+            {
+              "_type": "UMLAssociationView",
+              "_id": "association-8-view",
+              "_parent": {
+                "$ref": "sensitivity-usecases"
+              },
+              "model": {
+                "$ref": "association-8"
+              },
+              "tail": {
+                "$ref": "creator-view"
+              },
+              "head": {
+                "$ref": "case-8-view"
+              },
+              "points": "130:560;200:660;250:660",
+              "lineColor": "#333333",
+              "showShadow": false,
+              "lineStyle": 1
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "case-9-view",
+              "_parent": {
+                "$ref": "sensitivity-usecases"
+              },
+              "model": {
+                "$ref": "case-9"
+              },
+              "left": 250,
+              "top": 705,
+              "width": 310,
+              "height": 60,
+              "font": "Arial;14;0",
+              "fillColor": "#ffffff",
+              "lineColor": "#333333",
+              "fontColor": "#111111",
+              "showShadow": false,
+              "suppressAttributes": true,
+              "suppressOperations": true,
+              "suppressReceptions": true
+            },
+            {
+              "_type": "UMLAssociationView",
+              "_id": "association-9-view",
+              "_parent": {
+                "$ref": "sensitivity-usecases"
+              },
+              "model": {
+                "$ref": "association-9"
+              },
+              "tail": {
+                "$ref": "creator-view"
+              },
+              "head": {
+                "$ref": "case-9-view"
+              },
+              "points": "130:560;200:735;250:735",
+              "lineColor": "#333333",
+              "showShadow": false,
+              "lineStyle": 1
+            },
+            {
+              "_type": "UMLGeneralizationView",
+              "_id": "creator-generalization-view",
+              "_parent": {
+                "$ref": "sensitivity-usecases"
+              },
+              "model": {
+                "$ref": "creator-generalization"
+              },
+              "tail": {
+                "$ref": "creator-view"
+              },
+              "head": {
+                "$ref": "guest-view"
+              },
+              "points": "85:510;85:250",
+              "showShadow": false,
+              "lineStyle": 1
+            }
+          ]
+        },
+        {
+          "_type": "UMLActor",
+          "_id": "guest",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "Гость"
+        },
+        {
+          "_type": "UMLActor",
+          "_id": "creator",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "Создатель"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "case-0",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "Просмотреть плитку"
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "association-0",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "",
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "_id": "association-0-a",
+            "_parent": {
+              "$ref": "association-0"
+            },
+            "reference": {
+              "$ref": "guest"
+            }
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "_id": "association-0-b",
+            "_parent": {
+              "$ref": "association-0"
+            },
+            "reference": {
+              "$ref": "case-0"
+            }
+          }
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "case-1",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "Фильтровать расчёты"
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "association-1",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "",
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "_id": "association-1-a",
+            "_parent": {
+              "$ref": "association-1"
+            },
+            "reference": {
+              "$ref": "guest"
+            }
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "_id": "association-1-b",
+            "_parent": {
+              "$ref": "association-1"
+            },
+            "reference": {
+              "$ref": "case-1"
+            }
+          }
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "case-2",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "Просмотреть ленту"
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "association-2",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "",
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "_id": "association-2-a",
+            "_parent": {
+              "$ref": "association-2"
+            },
+            "reference": {
+              "$ref": "guest"
+            }
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "_id": "association-2-b",
+            "_parent": {
+              "$ref": "association-2"
+            },
+            "reference": {
+              "$ref": "case-2"
+            }
+          }
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "case-3",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "Зарегистрироваться"
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "association-3",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "",
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "_id": "association-3-a",
+            "_parent": {
+              "$ref": "association-3"
+            },
+            "reference": {
+              "$ref": "guest"
+            }
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "_id": "association-3-b",
+            "_parent": {
+              "$ref": "association-3"
+            },
+            "reference": {
+              "$ref": "case-3"
+            }
+          }
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "case-4",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "Войти"
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "association-4",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "",
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "_id": "association-4-a",
+            "_parent": {
+              "$ref": "association-4"
+            },
+            "reference": {
+              "$ref": "guest"
+            }
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "_id": "association-4-b",
+            "_parent": {
+              "$ref": "association-4"
+            },
+            "reference": {
+              "$ref": "case-4"
+            }
+          }
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "case-5",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "Создать черновик"
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "association-5",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "",
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "_id": "association-5-a",
+            "_parent": {
+              "$ref": "association-5"
+            },
+            "reference": {
+              "$ref": "creator"
+            }
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "_id": "association-5-b",
+            "_parent": {
+              "$ref": "association-5"
+            },
+            "reference": {
+              "$ref": "case-5"
+            }
+          }
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "case-6",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "Опубликовать расчёт"
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "association-6",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "",
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "_id": "association-6-a",
+            "_parent": {
+              "$ref": "association-6"
+            },
+            "reference": {
+              "$ref": "creator"
+            }
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "_id": "association-6-b",
+            "_parent": {
+              "$ref": "association-6"
+            },
+            "reference": {
+              "$ref": "case-6"
+            }
+          }
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "case-7",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "Удалить свой расчёт"
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "association-7",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "",
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "_id": "association-7-a",
+            "_parent": {
+              "$ref": "association-7"
+            },
+            "reference": {
+              "$ref": "creator"
+            }
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "_id": "association-7-b",
+            "_parent": {
+              "$ref": "association-7"
+            },
+            "reference": {
+              "$ref": "case-7"
+            }
+          }
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "case-8",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "Поставить или снять лайк"
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "association-8",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "",
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "_id": "association-8-a",
+            "_parent": {
+              "$ref": "association-8"
+            },
+            "reference": {
+              "$ref": "creator"
+            }
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "_id": "association-8-b",
+            "_parent": {
+              "$ref": "association-8"
+            },
+            "reference": {
+              "$ref": "case-8"
+            }
+          }
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "case-9",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "Выйти"
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "association-9",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "",
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "_id": "association-9-a",
+            "_parent": {
+              "$ref": "association-9"
+            },
+            "reference": {
+              "$ref": "creator"
+            }
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "_id": "association-9-b",
+            "_parent": {
+              "$ref": "association-9"
+            },
+            "reference": {
+              "$ref": "case-9"
+            }
+          }
+        },
+        {
+          "_type": "UMLGeneralization",
+          "_id": "creator-generalization",
+          "_parent": {
+            "$ref": "sensitivity-model"
+          },
+          "name": "",
+          "source": {
+            "$ref": "creator"
+          },
+          "target": {
+            "$ref": "guest"
+          }
+        }
+      ]
+    }
+  ]
+}

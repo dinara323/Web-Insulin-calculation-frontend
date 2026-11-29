@@ -6,20 +6,26 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "generate:api": "swagger-typescript-api -p ./src/api/swagger.json -o ./src/api/generated -n sensitivityCoefficientApi.ts --axios",
+    "update:api": "curl --fail http://localhost:3000/api-json -o src/api/swagger.json && npm run generate:api"
   },
   "dependencies": {
+    "@reduxjs/toolkit": "^2.5.1",
+    "axios": "^1.21.1",
     "bootstrap": "5.3.3",
     "react": "18.3.1",
     "react-bootstrap": "2.10.10",
     "react-dom": "18.3.1",
-    "react-router-dom": "6.30.1"
+    "react-redux": "^9.2.0",
+    "react-router-dom": "^6.30.6"
   },
   "devDependencies": {
+    "@types/node": "22.13.10",
     "@types/react": "18.3.18",
     "@types/react-dom": "18.3.5",
-    "@types/node": "22.13.10",
     "@vitejs/plugin-react": "4.3.4",
+    "swagger-typescript-api": "^12.0.4",
     "typescript": "5.7.3",
     "vite": "6.4.1"
   }

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="820" viewBox="0 0 450 820">
+<rect width="450" height="820" fill="#e6f0e9"/>
+<circle cx="330" cy="170" r="190" fill="#d1e4d7"/>
+<circle cx="80" cy="670" r="200" fill="#c0d9ca"/>
+<rect x="60" y="180" width="330" height="310" rx="30" fill="#fff"/>
+<g stroke="#e6f0e9"><path d="M90 260h270M90 310h270M90 360h270M90 410h270M140 230v210M195 230v210M250 230v210M305 230v210"/></g>
+<path d="M90 375l55-10 35-95 42 145 37-70 42 5 50-35" fill="none" stroke="#0e7c73" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="225" y="535" text-anchor="middle" fill="#17231d" font-family="Arial" font-size="24">Учебный расчёт</text>
+<text x="225" y="568" text-anchor="middle" fill="#53615a" font-family="Arial" font-size="14">Изображение по умолчанию</text>
+</svg>
