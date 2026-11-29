@@ -6,11 +6,11 @@ export const SERVICES_MOCK: InsulinService[] = [
   { id: 4, name: 'Коэффициент чувствительности = 2', age: 35, weight: 70, sensitivityCoefficient: 2,
     description: 'Расчёт дозы для приёма пищи по коэффициенту чувствительности.', imageUrl: '/media/correction.png', videoUrl: '/media/correction.mp4', likesCount: 0 },
   { id: 9, name: 'Коэффициент чувствительности = 4', age: 55, weight: 85, sensitivityCoefficient: 4,
-    description: 'Расчёт дозы для приёма пищи по коэффициенту чувствительности.', imageUrl: '/media/individual.png', videoUrl: '/media/breakfast.mp4', likesCount: 0 },
+    description: 'Расчёт дозы для приёма пищи по коэффициенту чувствительности.', imageUrl: '/media/calm-glucose-care.png', videoUrl: '/media/calm-glucose-care.mp4', likesCount: 0 },
   { id: 12, name: 'Коэффициент чувствительности = 2', age: 65, weight: 90, sensitivityCoefficient: 2,
     description: 'Учебный пример для старшей возрастной группы. Изображение и видео не заданы — используются локальные файлы по умолчанию.', imageUrl: null, videoUrl: null, likesCount: 0 },
   { id: 15, name: 'Коэффициент чувствительности = 3', age: 18, weight: 50, sensitivityCoefficient: 3,
-    description: 'Учебный пример для проверки фильтра и переходов между карточками.', imageUrl: '/media/breakfast.png', videoUrl: '/media/correction.mp4', likesCount: 2 },
+    description: 'Учебный пример для проверки фильтра и переходов между карточками.', imageUrl: '/media/individual.png', videoUrl: '/media/default-calculation.mp4', likesCount: 2 },
   { id: 20, name: 'Коэффициент чувствительности = 5', age: 82, weight: 90, sensitivityCoefficient: 5,
     description: 'Учебный пример для возрастной группы 80+. Значения демонстрируют интерфейс.', imageUrl: '', videoUrl: '   ', likesCount: 6 },
 ];

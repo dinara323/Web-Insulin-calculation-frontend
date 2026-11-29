@@ -37,7 +37,7 @@ export default defineConfig(({ mode }) => {
         navigateFallback: `${base}index.html`,
         navigateFallbackDenylist: [/^\/api(?:\/|$)/, /^\/s3(?:\/|$)/],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
-        runtimeCaching: [{ urlPattern: /\/media\/.*\.mp4$/, handler: 'CacheFirst', options: { cacheName: 'insulin-demo-videos', rangeRequests: true, expiration: { maxEntries: 5 } } }], // API, cookies и личные данные не кешируются.
+        runtimeCaching: [{ urlPattern: new RegExp('^https?://[^/]+' + base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + 'media/[^?]+\\.mp4(?:\\?.*)?$'), handler: 'CacheFirst', options: { cacheName: 'insulin-demo-videos-v2', rangeRequests: true, expiration: { maxEntries: 5 } } }], // API, cookies и личные данные не кешируются.
         cleanupOutdatedCaches: true,
       },
     })],
