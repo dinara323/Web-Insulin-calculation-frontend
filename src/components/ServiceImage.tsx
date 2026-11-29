@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
-export const DEFAULT_IMAGE = '/media/individual.png';
-export const DEFAULT_VIDEO = '/media/default-calculation.mp4';
+export const DEFAULT_IMAGE = `${import.meta.env.BASE_URL}media/individual.png`;
+export const DEFAULT_VIDEO = `${import.meta.env.BASE_URL}media/default-calculation.mp4`;
 export const resolveMedia = (url: string | null, fallback: string) => url?.trim() || fallback;
 
 export function ServiceImage({ src, alt, className }: { src: string | null; alt: string; className?: string }) {

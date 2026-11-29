@@ -14,6 +14,6 @@ export function ServicesPage(){
  <Form.Check className="allAges" label="Все возрасты" checked={range===''} onChange={e=>setRange(e.target.checked?'':'0')}/>
  <Form.Control aria-label="Название расчёта" placeholder="Название расчёта" value={name} onChange={e=>setName(e.target.value)}/>
  <Button type="submit">Показать</Button><Button type="button" onClick={()=>{setName('');setRange('');dispatch(setFilter({...emptyFilter}));}}>Сбросить</Button>
- </Form><p className="source" role="status">{source==='mock'?'Сервис недоступен · гостевой просмотр mock':user?`Создатель: ${user.name}`:'Гостевой просмотр'}</p>
+ </Form><p className="source" role="status">{source==='mock'?'Учебные данные (mock)':user?`Создатель: ${user.name}`:'Гостевой просмотр'}</p>
  <div className="tileGrid">{items.map(item=><ServiceCard key={item.id} item={item}/>)}</div>{!items.length&&<p>Расчёты не найдены</p>}</section>;
 }

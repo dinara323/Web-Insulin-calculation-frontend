@@ -5,6 +5,7 @@ import { Api } from '../api/generated/sensitivityCoefficientApi';
 import { SERVICES_MOCK } from '../modules/mock';
 import { filterQuery, presentService, InsulinService, SensitivityFilter } from '../modules/servicesApi';
 
+export const MOCK_MODE = import.meta.env.VITE_DATA_MODE === 'mock';
 export interface SensitivityUser { id: number; name: string; }
 export const emptyFilter: SensitivityFilter = { name: '', ageRange: '' };
 const authSlice = createSlice({ name: 'sensitivityAuth', initialState: { user: null as SensitivityUser | null, busy: false, error: '' }, reducers: {
@@ -42,17 +43,23 @@ function mockList(filter: SensitivityFilter) {
 export const loadSensitivityCalculations = createAsyncThunk<{items: InsulinService[]; source: 'api'|'mock'}, void, ThunkConfig>(
   'sensitivityCalculations/load', async (_, {getState,rejectWithValue}) => {
     const state = getState();
+    if (MOCK_MODE) return {items: mockList(state.filters).map(presentService), source: 'mock'};
     try {
       const response = await sensitivityApi.api.servicesControllerGetServices(filterQuery(state.filters));
       return {items: (response.data as unknown as InsulinService[]).map(presentService), source: 'api'};
-    } catch(e) { return guestMock(state,e) ? {items:mockList(state.filters),source:'mock'} : rejectWithValue(errorMessage(e)); }
+    } catch(e) { return rejectWithValue(errorMessage(e)); }
   });
 export const loadSensitivityFeed = createAsyncThunk<{item: InsulinService; source:'api'|'mock'}, {id?:number;next?:boolean}, ThunkConfig>(
   'sensitivityCalculations/feed', async (query,{getState,rejectWithValue}) => {
     const state=getState();
+    if (MOCK_MODE) {
+      const cards=mockList(state.filters); const i=cards.findIndex(x=>x.id===query.id);
+      const item=query.next ? cards[(i+1)%cards.length] : query.id ? cards.find(x=>x.id===query.id) : cards[0];
+      return item ? {item:presentService(item),source:'mock'} : rejectWithValue('No calculations');
+    }
     try { const r=await sensitivityApi.api.servicesControllerGetFeed(query); return {item:presentService(r.data as unknown as InsulinService),source:'api'}; }
     catch(e) {
-      if (!guestMock(state,e)) return rejectWithValue(errorMessage(e));
+      if (!MOCK_MODE) return rejectWithValue(errorMessage(e));
       const cards=mockList(state.filters); const index=cards.findIndex(x=>x.id===query.id);
       const item=query.next ? cards[(index+1)%cards.length] : query.id ? cards.find(x=>x.id===query.id) : cards[0];
       return item ? {item,source:'mock'} : rejectWithValue('Нет расчётов по выбранному фильтру');

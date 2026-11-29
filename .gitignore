@@ -3,3 +3,14 @@ dist/
 *.tsbuildinfo
 .env.local
 test-results/
+
+.lab7-backup-*.tar.gz
+.cert/
+*.key
+*.pem
+*.crt
+test-results/
+playwright-report/
+.test-build/
+
+.lab7-*.log

@@ -8,7 +8,11 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "generate:api": "swagger-typescript-api -p ./src/api/swagger.json -o ./src/api/generated -n sensitivityCoefficientApi.ts --axios",
-    "update:api": "curl --fail http://localhost:3000/api-json -o src/api/swagger.json && npm run generate:api"
+    "update:api": "curl --fail http://localhost:3000/api-json -o src/api/swagger.json && npm run generate:api",
+    "build:pages": "tsc --noEmit && vite build --mode pages && node scripts/pages-fallback.mjs",
+    "build:local": "tsc --noEmit && vite build --mode local-api",
+    "certs": "node scripts/create-certificates.mjs",
+    "start:https": "node scripts/https-server.mjs"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.5.1",
@@ -27,6 +31,8 @@
     "@vitejs/plugin-react": "4.3.4",
     "swagger-typescript-api": "^12.0.4",
     "typescript": "5.7.3",
-    "vite": "6.4.1"
+    "vite": "6.4.6",
+    "vite-plugin-pwa": "^0.21.2",
+    "@playwright/test": "^1.58.2"
   }
 }

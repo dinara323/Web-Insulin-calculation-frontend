@@ -16,6 +16,7 @@ export function mediaUrl(value: string | null) {
     const url = new URL(value, window.location.origin);
     if (url.port === '9000' || url.hostname === 'minio') return `/s3${url.pathname}${url.search}`;
   } catch { return null; }
+  if (value.startsWith('/media/')) return `${import.meta.env.BASE_URL}${value.slice(1)}`;
   return value;
 }
 export function presentService(item: InsulinService): InsulinService {
