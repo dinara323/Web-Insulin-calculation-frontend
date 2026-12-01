@@ -1,4 +1,14 @@
-:root { font-family: Arial, sans-serif; color: #17231d; background: #fff; }
+:root { font-family: Arial, sans-serif; color: #17231d; background: #fff;
+  --app-safe-top: env(safe-area-inset-top, 0px);
+  --app-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+/* Some Android standalone windows report zero insets while drawing behind system bars. */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  :root {
+    --app-safe-top: max(24px, env(safe-area-inset-top, 0px));
+    --app-safe-bottom: max(32px, env(safe-area-inset-bottom, 0px));
+  }
+}
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; min-height: 100%; background: #fff; }
 body { font-family: Arial, sans-serif; color: #17231d; }
@@ -76,25 +86,28 @@ body, button { line-height: normal; }
 .mockBadge {position:absolute;top:12px;left:12px;background:#fff;color:#17231d;padding:5px 10px;border-radius:8px;font-size:12px;}
 
 /* LR7: 300px cards, 20px gap, 16px gutters. 652=2*300+20+32; 972=3*300+40+32. */
-.appShell { width:100%; max-width:1160px; height:auto; min-height:100dvh; margin:0 auto; border:0; border-radius:0; overflow:visible; }
-.appContent { min-height:100dvh; height:auto; }
-.page { min-height:100dvh; height:auto; padding:24px 16px 96px; overflow:visible; }
+.appShell { width:100%; max-width:1160px; height:auto; min-height:100dvh; padding-top:var(--app-safe-top); margin:0 auto; border:0; border-radius:0; overflow:visible; }
+.appContent { min-height:calc(100dvh - var(--app-safe-top)); height:auto; }
+.page { min-height:calc(100dvh - var(--app-safe-top)); height:auto; padding:24px 16px calc(96px + var(--app-safe-bottom)); overflow:visible; }
 .tileGrid { grid-template-columns:minmax(0,300px); justify-content:center; gap:20px; }
 .tileCard { width:100%; min-width:0; }
 .tileCard h2,.serviceContent h1 {overflow-wrap:anywhere;}
 .cardImage {aspect-ratio:4/3;}
 .ageFilter { max-width:620px; margin:0 auto 24px; }
-.bottomNav { position:fixed; width:calc(100% - 24px); max-width:1136px; left:50%; right:auto; transform:translateX(-50%); bottom:max(12px,env(safe-area-inset-bottom)); }
-.feedPage {position:relative; inset:auto; min-height:100dvh; height:auto; padding-bottom:92px; border-radius:0; overflow:visible;}
-.feedMedia {height:50dvh; min-height:220px; max-height:600px; object-fit:contain; background:#17231d; border-radius:0;}
-.feedOverlay {position:relative;left:auto;right:auto;bottom:auto; padding:16px;grid-template-columns:minmax(0,1fr) 62px;}
+.bottomNav { position:fixed; width:calc(100% - 24px); max-width:1136px; left:50%; right:auto; transform:translateX(-50%); bottom:calc(12px + var(--app-safe-bottom)); }
+.feedPage {position:relative; inset:auto; display:block; min-height:calc(100dvh - var(--app-safe-top)); height:calc(100dvh - var(--app-safe-top)); padding:0; border-radius:0; overflow:hidden;}
+.feedMedia {width:100%;height:100%;min-height:0;max-height:none;object-fit:cover;background:#17231d;border-radius:0;}
+.feedOverlay {position:absolute;left:16px;right:16px;bottom:calc(84px + var(--app-safe-bottom));padding:0;grid-template-columns:minmax(0,1fr) 62px;}
+.serviceContent {max-height:calc(100dvh - var(--app-safe-top) - var(--app-safe-bottom) - 150px);overflow-y:auto;}
 .feedLikes {color:#075568;}
-.registerPage {height:auto;min-height:100dvh;margin:0 auto;}
+.registerPage {height:auto;min-height:calc(100dvh - var(--app-safe-top));margin:0 auto;}
 .addPage {max-width:760px;margin:0 auto;}
 .addPage .form-control {max-width:100%;min-width:0;}
 .addPage form {min-width:0;}
 .installBar:has(button) {padding:8px 16px;}
 @media(min-width:652px){ .tileGrid {grid-template-columns:repeat(2,300px);} .addPage form {display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;} .addPage form h2,.addPage form p {grid-column:1/-1;} }
-@media(min-width:768px){ .feedPage {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;} .feedMedia {height:calc(100dvh - 100px);} .mockBadge {z-index:3;} }
+@media(min-width:768px){ .feedOverlay {left:24px;right:24px;max-width:760px;margin:0 auto;} .mockBadge {z-index:3;} }
 @media(min-width:972px){ .tileGrid {grid-template-columns:repeat(3,300px);} }
 @media(max-width:331px){ .page {padding-left:5px;padding-right:5px;} .bottomNav .nav-link {font-size:11px;} .feedOverlay {padding:8px;gap:6px;} }
+
+@media(max-height:600px){ .feedOverlay {bottom:calc(76px + var(--app-safe-bottom));} .sideInfo {gap:4px;} .sideInfo > div {padding:4px;} .sideInfo strong {font-size:14px;line-height:16px;margin-top:2px;} .sideInfo .btn {height:30px;} .feedLikes small {margin-top:2px;} .serviceContent {padding:12px;max-height:calc(100dvh - var(--app-safe-top) - var(--app-safe-bottom) - 110px);} .serviceContent h1 {font-size:16px;} }
